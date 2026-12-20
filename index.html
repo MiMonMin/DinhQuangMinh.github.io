@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dinh Quang Minh portfolio</title>
+<meta name="claude:search" content="Personal portfolio of a .NET backend developer. Shows skills, a featured industrial data project (machine parameter collection with design patterns), other projects, work history and education. Clean technical layout with monospace accents, light and dark themes. Also known as a developer CV website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout idea: single column, wide left rail of section labels, content right; mono for identifiers and numbers */
+:root{--bg:#f3f5f7;--surface:#ffffff;--ink:#14202b;--muted:#566574;--line:#d5dce3;--accent:#0b5fa5;--signal:#c2410c;--accent-soft:#e3eefa;
+--display:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--surface:#16202a;--ink:#e6edf3;--muted:#9aa9b8;--line:#28343f;--accent:#6bb3f0;--signal:#f08a4b;--accent-soft:#17293b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--surface:#16202a;--ink:#e6edf3;--muted:#9aa9b8;--line:#28343f;--accent:#6bb3f0;--signal:#f08a4b;--accent-soft:#17293b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);font-size:16px;line-height:1.6}
+h1,h2,h3{text-wrap:balance;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.id{font-family:var(--mono);font-size:.88em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;height:52px}
+.nav .brand{font-family:var(--mono);font-weight:500;font-size:14px}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--line)}
+.hero .role{font-family:var(--mono);color:var(--signal);font-size:14px;margin:0 0 12px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.hero p.sum{max-width:66ch;color:var(--muted);font-size:18px;margin:20px 0 0}
+.contact{display:flex;flex-wrap:wrap;gap:8px 24px;margin:28px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:14px}
+.contact span{color:var(--muted)}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <span class="brand">dinh.quang.minh</span>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#dpr">Featured project</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="role">Backend Developer .NET</p>
+    <h1>Dinh Quang Minh</h1>
+    <p class="sum">Passionate .NET Backend Developer with experience designing and developing scalable webpage and web APIs using ASP.NET MVC, ASP.NET Core. Proficient in clean architecture, authentication, and maintainable systems. Currently seeking a backend developer role where I can leverage my skills to build modern, efficient, and reliable solutions.</p>
+    <ul class="contact">
+      <li><span>Phone</span> 0392125063</li>
+      <li><span>Email</span> <a href="mailto:minhdq.work@gmail.com">minhdq.work@gmail.com</a></li>
+      <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/dinhminh293">linkedin.com/in/dinhminh293</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.sec{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec .grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 40px}
+.sec h2{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--signal);text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+@media (max-width:760px){.sec .grid{grid-template-columns:1fr}}
+.skills{display:grid;gap:0;margin:0}
+.skills div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.skills div:first-child{border-top:0;padding-top:0}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--muted)}
+@media (max-width:560px){.skills div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="sec" id="skills">
+  <div class="wrap grid">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <div><dt>Languages and Syntax</dt><dd>C#, LINQ, Asynchronous Programming (async/await), Xamarin Android</dd></div>
+      <div><dt>Frameworks and Libraries</dt><dd>.NET 8/9, ASP.NET Core, Web API, Entity Framework, Dapper, Salesforce</dd></div>
+      <div><dt>Front-End</dt><dd>HTML, CSS, JS, Bootstrap, Kendo UI, ReactJs, AngularJS</dd></div>
+      <div><dt>API Development</dt><dd>RESTful API Design, Authentication and Authorization, API Documentation (Swagger)</dd></div>
+      <div><dt>Database and Data Access</dt><dd>SQL Server</dd></div>
+      <div><dt>Testing and Debugging</dt><dd>Postman, Swagger, Logging (Serilog)</dd></div>
+      <div><dt>Tools and DevOps</dt><dd>Git, GitHub, Visual Studio, VS Code, Azure DevOps, CI/CD</dd></div>
+      <div><dt>Architecture and Best Practices</dt><dd>SOLID, Dependency Injection, Repository Pattern, DTOs and ViewModels</dd></div>
+      <div><dt>Soft Skills</dt><dd>Problem-Solving, Team Collaboration, Communication, Time Management, Adaptability, Attention to Detail</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.feat{background:var(--surface)}
+.feat h3{font-size:28px;font-weight:600;line-height:1.2}
+.meta{color:var(--muted);margin:6px 0 0}
+.lead{margin:20px 0 0;max-width:68ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 0}
+.stat{background:var(--surface);padding:16px}
+.stat b{display:block;font-family:var(--mono);font-size:30px;font-weight:500;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.feat h4{font-size:16px;margin:36px 0 12px;font-weight:600}
+.list{margin:0;padding-left:20px;display:grid;gap:10px}
+.list li::marker{color:var(--signal)}
+.tbl{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 16px;margin:20px 0 0;max-width:72ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-family:var(--mono);font-size:13px;border:1px solid var(--line);padding:3px 9px;background:var(--bg)}
+</style>
+<section class="sec feat" id="dpr">
+  <div class="wrap grid">
+    <h2>Featured project</h2>
+    <div>
+      <h3>DPR: Digitalization of Machine Setting Forms</h3>
+      <p class="meta">Backend Developer (.NET) · Amaris Consulting, onsite at Bosch · Jun 2026 to present</p>
+      <p class="lead">Digitised the paper Setting Form (HcP/MSE2) process used to record and verify machine parameters across production lines, integrating directly with the plant's WebSCADA system. Built REST APIs in .NET 8 consumed by WebSCADA, which pushes live machine parameters, and the Angular 18 front end used by operators, shift leaders and engineers. Owned features end to end: data collection, deviation e-mail alerting, role-based access and scheduled alert suppression.</p>
+
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>25</b><span>machines</span></div>
+        <div class="stat" role="listitem"><b>8</b><span>process steps</span></div>
+        <div class="stat" role="listitem"><b>12</b><span>screens</span></div>
+        <div class="stat" role="listitem"><b>5</b><span>roles</span></div>
+        <div class="stat" role="listitem"><b>30</b><span>permissions</span></div>
+        <div class="stat" role="listitem"><b>22</b><span>database tables</span></div>
+      </div>
+
+      <h4>What I built</h4>
+      <ul class="list">
+        <li>Digitised machine parameter recording for 25 machines across 8 process steps, replacing paper setting forms previously filled in by hand each shift.</li>
+        <li>Designed and built REST APIs on .NET 8, EF Core and SQL Server, extending a generic CRUD framework (GenericController, GenericService, repository abstraction) so new master-data screens ship without duplicating paging, filtering or validation logic.</li>
+        <li>Built 12 screens and their supporting APIs, with role-based access across 5 roles and 30 granular permissions over a 22-table SQL Server schema.</li>
+        <li>Implemented an event-driven deviation alert pipeline (domain event, handler, recipient resolver, message factory, mail sender) that notifies responsible engineers when collected parameters fall outside specification, replacing end-of-shift manual review.</li>
+        <li>Delivered Schedule Downtime end to end: entity, CRUD API, permissions and an Angular month-calendar UI, letting engineers suppress deviation e-mails during planned stoppages. Used a short-TTL in-memory cache with the database as source of truth, so the gate stays correct across OpenShift pods.</li>
+        <li>Built Angular 18 screens with standalone components and signals on the Bosch BCI Web Core design system, including server-side paged tables, filter panels and PDF export of completed setting forms.</li>
+        <li>Authored the 49-page maintenance and handover documentation covering architecture, data model and every screen.</li>
+      </ul>
+
+      <h4>Machine data collection</h4>
+      <ul class="list">
+        <li>Re-architected the machine-data ingestion pipeline consuming parameter pushes from the plant WebSCADA system: replaced a single branching service with one strategy per process family (ICollectDataMachine, 4 implementations covering 8 process codes), resolved at runtime by a factory over .NET 8 keyed dependency injection.</li>
+        <li>Moved the shared ingest pipeline into default interface methods exposing 8 overridable hooks, so each process family overrides only the rules that differ (write-blocking, grouping key, sheet resolution) instead of duplicating the pipeline or inheriting a growing abstract base class.</li>
+        <li>Added a composite dispatcher implementing the same interface, splitting mixed-process payloads by process and routing each group to its own strategy; this closed a silent data-loss path where one process's write-blocking rule discarded another process's records.</li>
+        <li>Removed per-record database round-trips by bulk-loading masters in a single filtered query and indexing them in dictionaries keyed by a MachineKey value object.</li>
+        <li>Decoupled downstream side effects behind a command bus and event bus, so deviation e-mail alerting and live UI refresh subscribe to domain events rather than being invoked inline by the collector.</li>
+        <li>Bounded table growth with a sliding retention window that prunes archived records beyond the N most recent per machine and frequency.</li>
+      </ul>
+
+      <h4>Design patterns in the code</h4>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Pattern</th><th>Where it appears</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Strategy</td><td><span class="id">ICollectDataMachine</span>, 4 implementations by process family</td><td><span class="id">RollingCollectService</span> (SNA-120), <span class="id">LoopWashingCollectService</span> (SNA-130), <span class="id">LaserSqcCollectService</span> (062/110/145), <span class="id">AnnealingCollectService</span> (115/140/180)</td></tr>
+            <tr><td>Template Method</td><td>Shared pipeline with 8 virtual hooks in the interface</td><td><span class="id">PrepareRequestsAsync</span>, <span class="id">NormalizeGroupKey</span>, <span class="id">ResolveLatest</span>, <span class="id">ShouldBlockWrite</span>, <span class="id">HasExtraChangeTrigger</span>, <span class="id">FindSheetMasters</span>, <span class="id">IncludeAllHf</span>, <span class="id">ResolveGateMaster</span></td></tr>
+            <tr><td>Composite</td><td><span class="id">MachineDataCollectDispatcher</span> implements the same interface as the 4 services it calls</td><td>Splits a mixed-process payload and routes each group</td></tr>
+            <tr><td>Factory</td><td><span class="id">IMachineDataCollectServiceFactory.Resolve(processCode)</span></td><td>Also <span class="id">IProcessDataArchiverFactory.Resolve()</span> returning <span class="id">IProcessDataArchiver</span>, another Strategy</td></tr>
+            <tr><td>Command / Mediator</td><td><span class="id">ICommandBus.SendAsync(new CollectMachineDataCommand(...))</span></td><td>Controller only dispatches</td></tr>
+            <tr><td>Observer / Pub-Sub</td><td><span class="id">IEventBus.PublishAsync(...)</span></td><td><span class="id">MachineDataCollectedEvent</span>, <span class="id">MachineDataSignedEvent</span>, <span class="id">MachineDataArchivedEvent</span></td></tr>
+            <tr><td>Repository</td><td><span class="id">IDPRRepository&lt;T&gt;</span> generic</td><td></td></tr>
+            <tr><td>Value Object</td><td><span class="id">MachineKey(Process, Machine)</span>, <span class="id">GroupKey</span></td><td>Used as dictionary keys</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Template Method here is built with default interface methods (C# 8+) instead of an abstract base class. The base class MachineDataCollectServiceBase was removed and the 4 services implement the interface directly. Combined with .NET 8 keyed DI, AddKeyedScoped registers the 4 strategies and an unkeyed AddScoped registers the dispatcher, so resolving ICollectDataMachine returns the dispatcher while the factory, asking by key, returns the service for the right process.</p>
+
+      <h4>Tech stack</h4>
+      <ul class="tags">
+        <li>.NET 8</li><li>C#</li><li>ASP.NET Core Web API</li><li>Entity Framework Core</li><li>SQL Server</li><li>Mapster</li><li>Clean Architecture</li><li>Generic repository and service</li><li>Command bus and domain events</li><li>In-memory caching</li><li>RBAC</li><li>Angular 18</li><li>TypeScript</li><li>Standalone components</li><li>Signals</li><li>RxJS</li><li>Angular Material</li><li>SCSS</li><li>OpenShift / Kubernetes</li><li>Git</li><li>REST integration with WebSCADA</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj{padding:24px 0;border-top:1px solid var(--line)}
+.proj:first-child{border-top:0;padding-top:0}
+.proj h3{font-size:20px;font-weight:600}
+.proj p.meta{margin:4px 0 12px}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap grid">
+    <h2>Other projects</h2>
+    <div>
+      <article class="proj">
+        <h3>E-commerce Website (Food Store)</h3>
+        <ul class="list">
+          <li>Created a complete backend system for an e-commerce store using ASP.NET Core API.</li>
+          <li>Implemented product management, category filtering, user carts, payment (VNPay, Stripe), and order processing.</li>
+          <li>Built secure authentication and authorization with JWT refresh system.</li>
+          <li>Integrated payment workflow simulation (for demo) and handled all API validations and error logging.</li>
+          <li>Used Dapper for data access and repository pattern for clean architecture.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>SAP Integration API</h3>
+        <ul class="list">
+          <li>Create APIs for mobile applications and schedule automatic data retrieval from SAP environment to CRM project database such as invoices for payment, products manufactured, quantity of goods exported to inventory.</li>
+          <li>Developed Sales API and SAP API using .NET Core, contributing to the system's enhancement and enabling its mobile application integration.</li>
+          <li>Built scalable and maintainable RESTful APIs using ASP.NET Core API.</li>
+          <li>Utilized SQL Server for efficient database access and implemented full API documentation using Swagger.</li>
+          <li>Integrated ASP.NET Core Identity for secure authentication, and user management.</li>
+          <li>Improved system reliability, achieving 70% uptime and reducing API response time by 30%.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>ERP (in-house app)</h3>
+        <ul class="list">
+          <li>Business analysis, planning and designing modules such as Production Management, Supply Chain and Inventory Management, Human Resources Management, Sales Management and CRM.</li>
+          <li>Analysis requirement from user to design UI by KendoUI, Bootstrap and database also expanded the functionality of the CRM system by creating and implementing the SaleOrder using ASP.NET MVC.</li>
+          <li>Created a user-friendly frontend with an intuitive navigation system, featuring a modern and responsive layout.</li>
+          <li>Implemented Microsoft Graph integration to allow scheduling and managing Teams meetings directly within the platform.</li>
+          <li>Integrated Microsoft Outlook API for automatic email synchronization and case communication tracking.</li>
+          <li>Employed C#, LINQ, and Git for version control and collaborative development.</li>
+          <li>Integrated SQL Server as the backend database, create queries based on business processes, from simple to complex, while optimizing queries that cause system slowdowns.</li>
+          <li>With thorough analysis and a constant focus on user feedback to create user-friendly UIs, comprehensive and detailed reports, and fast processing speeds, the company has received positive and favorable reviews from users.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>KINARI</h3>
+        <ul class="list">
+          <li>Using Web Form to create or improve upon customer requirements.</li>
+          <li>Integrated SQL Server as the backend database.</li>
+          <li>TFS for version control and collaborative development.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>FWD</h3>
+        <p class="meta">FPT Software</p>
+        <ul class="list">
+          <li>Following requirements, use the Sitecore (CMS, content manager system) to design view site and logic background. After that, we will create a package to deploy to production.</li>
+          <li>GIT for version control.</li>
+          <li>Modify existing software to correct errors, or to improve its performance.</li>
+          <li>Develop and direct software system testing and validation procedures, programming, and documentation.</li>
+          <li>Advertising products of the Company to customers effectively: contribute to a 20% increase in the number of customers within one month of working.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>NECST and NECST SD</h3>
+        <p class="meta">FPT Software</p>
+        <ul class="list">
+          <li>Developed an application to manage products like Iron and Steel on desktop and device (TC51 and TC50) using C# WinForms and Xamarin Android (scanning barcode, checking quantity of goods).</li>
+          <li>Oracle as the backend database.</li>
+          <li>Design, develop and modify software systems, using scientific analysis and mathematical models to predict and measure outcome and consequences of design.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>SEIREN SD</h3>
+        <p class="meta">FPT Software</p>
+        <ul class="list">
+          <li>Convert project Prism from Android Studio to Xamarin Android with same function of the document.</li>
+          <li>Design and optimize systems to improve performance and user experience.</li>
+        </ul>
+      </article>
+      <article class="proj">
+        <h3>SCSS</h3>
+        <p class="meta">FPT Software</p>
+        <ul class="list">
+          <li>Financial management of the company is adjusted by Excel file using technology of Salesforce.</li>
+          <li>User uses for calculating, statistic, report cash flow financial of company on Excel file.</li>
+          <li>Employed Salesforce, VB.Net, and Git for version control and collaborative development.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl b{font-weight:600}
+.tl small{display:block;color:var(--muted);font-size:14px}
+.tl time{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.tl li{grid-template-columns:1fr}}
+.edu{margin-top:40px}
+</style>
+<section class="sec" id="experience">
+  <div class="wrap grid">
+    <h2>Experience</h2>
+    <div>
+      <ul class="tl">
+        <li><div><b>Software Developer</b><small>Amaris Consulting, onsite (full-time), Bosch</small></div><time>Jun 2026 to present</time></li>
+        <li><div><b>Developer</b><small>AVT, remote (full-time)</small></div><time>Aug 2025 to Jun 2026</time></li>
+        <li><div><b>Developer</b><small>VIETUC SEAFOOD, full-time</small></div><time>Nov 2020 to Mar 2025</time></li>
+        <li><div><b>Developer</b><small>SUTRIX SOLUTIONS, full-time</small></div><time>Oct 2019 to Jun 2020</time></li>
+        <li><div><b>Developer</b><small>FPT Software, full-time</small></div><time>Oct 2017 to Jul 2019</time></li>
+      </ul>
+      <h2 class="edu">Education</h2>
+      <ul class="tl" style="margin-top:16px">
+        <li><div><b>University, Information Technology</b><small>Major: Computer Science · GPA 6.77/10</small></div><time>Jun 2013 to Aug 2017</time></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:48px 0 64px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:baseline}
+footer h2{font-size:28px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:14px;display:grid;gap:6px}
+footer span{color:var(--muted)}
+</style>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <ul>
+      <li><span>Phone</span> 0392125063</li>
+      <li><span>Email</span> <a href="mailto:minhdq.work@gmail.com">minhdq.work@gmail.com</a></li>
+      <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/dinhminh293">linkedin.com/in/dinhminh293</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
