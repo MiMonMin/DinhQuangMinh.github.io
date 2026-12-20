@@ -156,22 +156,9 @@ td:first-child{font-weight:600;white-space:nowrap}
       </ul>
 
       <h4>Design patterns in the code</h4>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Pattern</th><th>Where it appears</th><th>Evidence</th></tr></thead>
-          <tbody>
-            <tr><td>Strategy</td><td><span class="id">ICollectDataMachine</span>, 4 implementations by process family</td><td><span class="id">RollingCollectService</span> (SNA-120), <span class="id">LoopWashingCollectService</span> (SNA-130), <span class="id">LaserSqcCollectService</span> (062/110/145), <span class="id">AnnealingCollectService</span> (115/140/180)</td></tr>
-            <tr><td>Template Method</td><td>Shared pipeline with 8 virtual hooks in the interface</td><td><span class="id">PrepareRequestsAsync</span>, <span class="id">NormalizeGroupKey</span>, <span class="id">ResolveLatest</span>, <span class="id">ShouldBlockWrite</span>, <span class="id">HasExtraChangeTrigger</span>, <span class="id">FindSheetMasters</span>, <span class="id">IncludeAllHf</span>, <span class="id">ResolveGateMaster</span></td></tr>
-            <tr><td>Composite</td><td><span class="id">MachineDataCollectDispatcher</span> implements the same interface as the 4 services it calls</td><td>Splits a mixed-process payload and routes each group</td></tr>
-            <tr><td>Factory</td><td><span class="id">IMachineDataCollectServiceFactory.Resolve(processCode)</span></td><td>Also <span class="id">IProcessDataArchiverFactory.Resolve()</span> returning <span class="id">IProcessDataArchiver</span>, another Strategy</td></tr>
-            <tr><td>Command / Mediator</td><td><span class="id">ICommandBus.SendAsync(new CollectMachineDataCommand(...))</span></td><td>Controller only dispatches</td></tr>
-            <tr><td>Observer / Pub-Sub</td><td><span class="id">IEventBus.PublishAsync(...)</span></td><td><span class="id">MachineDataCollectedEvent</span>, <span class="id">MachineDataSignedEvent</span>, <span class="id">MachineDataArchivedEvent</span></td></tr>
-            <tr><td>Repository</td><td><span class="id">IDPRRepository&lt;T&gt;</span> generic</td><td></td></tr>
-            <tr><td>Value Object</td><td><span class="id">MachineKey(Process, Machine)</span>, <span class="id">GroupKey</span></td><td>Used as dictionary keys</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">Template Method here is built with default interface methods (C# 8+) instead of an abstract base class. The base class MachineDataCollectServiceBase was removed and the 4 services implement the interface directly. Combined with .NET 8 keyed DI, AddKeyedScoped registers the 4 strategies and an unkeyed AddScoped registers the dispatcher, so resolving ICollectDataMachine returns the dispatcher while the factory, asking by key, returns the service for the right process.</p>
+      <ul class="tags">
+        <li>Strategy</li><li>Template Method</li><li>Composite</li><li>Factory</li><li>Command</li><li>Observer / Publish-Subscribe</li><li>Repository</li><li>Value Object</li>
+      </ul>
 
       <h4>Tech stack</h4>
       <ul class="tags">
